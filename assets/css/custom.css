@@ -352,6 +352,11 @@ header.major p {
 	font-size: 0.9em;
 }
 
+/* "Organization · Location" on one line; the dot is decorative (aria-hidden). */
+.timeline-sep {
+	margin: 0 0.35em;
+}
+
 .timeline-title {
 	margin: 4px 0 2px;
 	font-size: 1.5em;
