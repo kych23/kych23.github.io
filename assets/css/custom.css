@@ -467,13 +467,14 @@ header.major p {
 	height: 14px;
 }
 
-/* ---- Reflection (native <details>) ---- */
+/* ---- Reflection (native <details>); projects' "Key results" shares this look ---- */
 
 .timeline-reflection {
 	grid-column: 1 / -1;
 }
 
-.timeline-reflection summary {
+.timeline-reflection summary,
+.project-details summary {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -489,11 +490,13 @@ header.major p {
 	transition: background 0.2s;
 }
 
-.timeline-reflection summary::-webkit-details-marker {
+.timeline-reflection summary::-webkit-details-marker,
+.project-details summary::-webkit-details-marker {
 	display: none;
 }
 
-.timeline-reflection summary:hover {
+.timeline-reflection summary:hover,
+.project-details summary:hover {
 	background: rgba(228, 76, 101, 0.12);
 }
 
@@ -503,7 +506,8 @@ header.major p {
 	transition: transform 0.25s ease;
 }
 
-.timeline-reflection[open] .timeline-chevron {
+.timeline-reflection[open] .timeline-chevron,
+.project-details[open] .timeline-chevron {
 	transform: rotate(180deg);
 }
 
@@ -518,7 +522,8 @@ header.major p {
 }
 
 /* Smooth open/close where ::details-content is supported; others snap open. */
-.timeline-reflection::details-content {
+.timeline-reflection::details-content,
+.project-details::details-content {
 	block-size: 0;
 	overflow: hidden;
 	transition:
@@ -526,7 +531,8 @@ header.major p {
 		content-visibility 0.3s allow-discrete;
 }
 
-.timeline-reflection[open]::details-content {
+.timeline-reflection[open]::details-content,
+.project-details[open]::details-content {
 	block-size: auto;
 }
 
@@ -572,6 +578,8 @@ header.major p {
 	.timeline-chevron,
 	.timeline-reflection summary,
 	.timeline-reflection::details-content,
+	.project-details summary,
+	.project-details::details-content,
 	.timeline-index-link,
 	.timeline-index-link::before,
 	.timeline-index-list::after {
@@ -707,51 +715,131 @@ header.major p {
 }
 
 /* ==========================================================================
-   Projects (drafts/projects.html: page hidden for the first iteration; styles kept for when it returns)
+   Projects (projects.html)
    ========================================================================== */
 
-/* One column, same width as About, so pages line up (repetition). */
+/* Same width as Beyond Work, so pages line up (repetition). */
 .content-narrow {
 	max-width: 960px;
 	margin: 0 auto;
+	text-align: left;
 }
 
-.project {
-	margin: 0 0 4em 0;
+/* ---- Tiers ---- */
+
+.project-tier {
+	margin: 0 0 3.5em 0;
 }
 
-.project:last-child {
+.project-tier:last-child {
 	margin-bottom: 0;
 }
 
-.project h2 {
+/* "Featured" / "More projects": section labels, quieter than the page name. */
+.tier-heading {
+	margin: 0 0 1em 0;
+	color: var(--muted);
+	font-size: 1em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.5;
+}
+
+/* More projects: two columns of compact cards; rows stretch to equal height. */
+.project-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5em;
+}
+
+/* ---- Cards (same look as the Home highlights) ---- */
+
+.project-card {
+	padding: 1.5em;
+	background: var(--surface);
+	border-radius: var(--radius);
+}
+
+.project-card h3 {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: 0.6em;
-	margin: 0 0 0.5em 0;
-	font-size: 1.6em;
+	margin: 0 0 0.25em 0;
+	font-size: 1.2em;
 	line-height: 1.3;
 }
 
-.project > p {
+/* Featured cards carry more weight: bigger title, more padding, more space between. */
+.project-featured {
+	margin: 0 0 2em 0;
+	padding: 2em 2.25em;
+}
+
+.project-featured:last-child {
+	margin-bottom: 0;
+}
+
+.project-featured h3 {
+	font-size: 1.6em;
+}
+
+/* "Course project · Season Year · Solo/Team": who, when, and Kyle's role. */
+.project-meta {
+	margin: 0 0 0.75em 0;
+	color: var(--muted);
+	font-size: 0.85em;
+}
+
+.project-summary {
 	max-width: 40em;
+	margin: 0 0 1em 0;
 }
 
-/* "Prototype" label: text plus a border, not color alone. */
-.badge {
-	padding: 2px 10px;
-	border: 1px solid var(--accent);
-	border-radius: 999px;
-	color: var(--accent);
-	font-size: 0.45em;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	line-height: 1.8;
+/* One headline result per featured card, in plain English. */
+.project-headline {
+	max-width: 40em;
+	margin: 0 0 1.25em 0;
+	padding-left: 0.9em;
+	border-left: 3px solid var(--accent);
+	color: var(--ink);
 }
 
-/* "Source on GitHub" link under the tags. */
+.project-headline strong {
+	color: var(--accent-light);
+	font-weight: 400;
+}
+
+.project-card .tags {
+	margin-bottom: 0.75em;
+}
+
+/* "Details": jargon, remaining results, and the full stack, one click deeper. */
+.project-details ul {
+	margin: 0.25em 0 0.75em 0;
+	padding-left: 1.25em;
+	font-size: 0.92em;
+	line-height: 1.6;
+}
+
+.project-details li {
+	margin-bottom: 0.4em;
+}
+
+.project-stack {
+	margin: 0 0 0.5em 0;
+	color: var(--muted);
+	font-size: 0.85em;
+}
+
+.project-stack strong {
+	color: var(--text);
+	font-weight: 400;
+}
+
+/* "Source on GitHub" link at the bottom of each card. */
 .project-links {
-	margin: 0 0 1.5em 0;
+	margin: 0.5em 0 0 0;
 }
 
 .project-links a {
@@ -762,24 +850,6 @@ header.major p {
 	text-underline-offset: 4px;
 }
 
-.project figure {
-	margin: 0 0 1.5em 0;
-}
-
-.video-frame {
-	aspect-ratio: 16 / 9;
-	border-radius: var(--radius);
-	overflow: hidden;
-	background: var(--surface);
-}
-
-.video-frame iframe,
-.video-frame .photo-placeholder {
-	width: 100%;
-	height: 100%;
-	border: 0;
-}
-
 figcaption {
 	margin-top: 0.5em;
 	color: var(--muted);
@@ -787,28 +857,13 @@ figcaption {
 	line-height: 1.5;
 }
 
-.note {
-	padding: 1.25em 1.5em;
-	background: var(--surface);
-	border-left: 3px solid var(--accent);
-	border-radius: var(--radius);
-}
+/* ---- Visuals: diagrams and the LoRA chart sit on the page color inside a card ---- */
 
-.note h3 {
-	margin: 0 0 0.5em 0;
-	color: var(--accent-light);
-	font-size: 1em;
-	line-height: 1.5;
-}
-
-.note p {
-	margin: 0;
-	font-size: 0.95em;
-}
-
-.diagram {
-	padding: 1.5em;
-	background: var(--surface);
+.diagram,
+.chart {
+	margin: 0 0 1.25em 0;
+	padding: 1.25em;
+	background: var(--paper);
 	border-radius: var(--radius);
 }
 
@@ -818,6 +873,127 @@ figcaption {
 	max-width: 36em;
 	height: auto;
 	margin: 0 auto;
+}
+
+/* LoRA bar chart: a real table (screen readers read it as data), drawn as bars.
+   Landed styles every table with borders, stripes, and padding; reset those here. */
+.bar-chart {
+	width: 100%;
+	margin: 0;
+	table-layout: fixed;
+}
+
+.bar-chart tbody tr,
+.bar-chart tfoot tr {
+	border: 0;
+	background: none !important;
+}
+
+.bar-chart th,
+.bar-chart td {
+	padding: 4px 8px 4px 0;
+	color: var(--text);
+	font-size: 0.85em;
+	font-weight: 300;
+	text-align: left;
+	vertical-align: middle;
+}
+
+/* Column widths (fixed layout reads them from <colgroup>): task, series label, bar. */
+.chart-col-task {
+	width: 4.5em;
+}
+
+.chart-col-series {
+	width: 11em;
+}
+
+.bar-chart th[scope="rowgroup"] {
+	color: var(--ink);
+	font-weight: 400;
+}
+
+.bar-chart .chart-series {
+	color: var(--muted);
+}
+
+/* Space between the SST-2 and QNLI groups. */
+.bar-chart tr.chart-group-start + tr + tr.chart-group-start > * {
+	padding-top: 14px;
+}
+
+.chart-cell {
+	white-space: nowrap;
+}
+
+/* Bars run 0-100%. --bar-scale sets how much of the cell 100% takes;
+   the rest holds the value label. Phones use a shorter scale. */
+.bar-chart {
+	--bar-scale: 0.8%;
+}
+
+.chart-bar {
+	display: inline-block;
+	width: calc(var(--value) * var(--bar-scale));
+	height: 14px;
+	margin-right: 8px;
+	vertical-align: middle;
+	border-radius: 2px;
+}
+
+/* Two cues besides color: solid vs. striped, and every row is labeled in text. */
+.chart-bar-mine {
+	background: var(--accent);
+}
+
+.chart-bar-paper {
+	background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.8) 0 3px, transparent 3px 7px);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.chart-value {
+	vertical-align: middle;
+	color: var(--ink);
+}
+
+/* Axis ticks placed on the same scale as the bars. */
+.bar-chart .chart-axis {
+	position: relative;
+	height: 1.6em;
+	border-top: 1px solid var(--rule);
+	color: var(--muted);
+	font-size: 0.75em;
+}
+
+.chart-axis span {
+	position: absolute;
+	top: 2px;
+	left: calc(var(--tick) * var(--bar-scale));
+	transform: translateX(-50%);
+}
+
+.chart-axis span:first-child {
+	transform: none;
+}
+
+.chart-legend {
+	margin: 0.5em 0 0 0;
+	color: var(--muted);
+	font-size: 0.8em;
+}
+
+.chart-key {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin: 0 6px 0 0;
+	vertical-align: middle;
+	border-radius: 2px;
+}
+
+.chart-key + .chart-key,
+.chart-legend .chart-key:nth-of-type(2) {
+	margin-left: 1em;
 }
 
 /* ==========================================================================
@@ -991,13 +1167,53 @@ figcaption {
 		font-size: 2.25em;
 	}
 
+	.project-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.project-featured {
+		padding: 1.5em;
+	}
+
+	.project-featured h3 {
+		font-size: 1.35em;
+	}
+
+	/* Chart on phones: narrower label columns so the bars keep their room. */
+	.chart-col-task {
+		width: 3.5em;
+	}
+
+	.chart-col-series {
+		width: 6.5em;
+	}
+
+	.bar-chart .chart-series {
+		line-height: 1.3;
+	}
+
+	.bar-chart {
+		--bar-scale: 0.55%;
+	}
+
+	.diagram,
+	.chart {
+		padding: 0.9em;
+	}
+
+	/* Diagrams keep a readable size on phones (about 11px text) and scroll
+	   sideways inside their frame instead of shrinking. */
+	.diagram {
+		overflow-x: auto;
+	}
+
+	.diagram svg {
+		min-width: 460px;
+	}
+
 	/* Keep each page name the largest heading on phones. */
 	header.major h1 {
 		font-size: 1.9em;
-	}
-
-	.project h2 {
-		font-size: 1.35em;
 	}
 
 	.timeline-title {

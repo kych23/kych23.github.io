@@ -1,0 +1,440 @@
+<!DOCTYPE HTML>
+<!--
+	Landed by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Kyle Chu | Projects</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Software and machine learning projects by Kyle Chu." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+		<div id="page-wrapper">
+
+			<!-- Header -->
+				<header id="header">
+					<div id="logo"><a href="index.html">Kyle Chu</a></div>
+					<nav id="nav">
+						<ul>
+							<li><a href="index.html">Home</a></li>
+							<li><a href="experience.html">Experience</a></li>
+							<li><a href="projects.html" aria-current="page">Projects</a></li>
+							<li><a href="about.html">Beyond Work</a></li>
+							<li><a href="#footer">Contact</a></li>
+							<li><a href="resume.html" class="button primary">Résumé</a></li>
+						</ul>
+					</nav>
+				</header>
+
+			<!-- Main -->
+				<div id="main" class="wrapper style1">
+					<div class="container">
+						<header class="major">
+							<h1>Projects</h1>
+							<p>Software and machine learning projects from courses, hackathons, and my own time.</p>
+						</header>
+
+						<div class="content-narrow">
+
+							<!-- Arrowhead shared by every diagram on the page. -->
+							<svg class="sr-only" aria-hidden="true" focusable="false">
+								<defs>
+									<marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+										<path d="M0 0L10 5L0 10z" fill="#e44c65" />
+									</marker>
+									<!-- Same arrowhead, pointing back at the line's start (for two-way arrows). -->
+									<marker id="arrowhead-both" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+										<path d="M0 0L10 5L0 10z" fill="#e44c65" />
+									</marker>
+								</defs>
+							</svg>
+
+							<!--
+								Tier 1: featured projects. Large full-width cards, one per row:
+								title, meta row, plain-English summary, one headline result, a captioned
+								visual, 4-5 key tags, "Details" (jargon, remaining results, full stack), links.
+							-->
+							<section class="project-tier" aria-labelledby="featured-heading">
+								<h2 id="featured-heading" class="tier-heading">Featured</h2>
+
+							<!-- LoRA Re-Implementation -->
+							<article class="project-card project-featured" id="lora">
+								<h3>LoRA Re-Implementation</h3>
+								<p class="project-meta">Course project, CS 4782 · Spring 2026 · Main developer (Team of 2)</p>
+								<p class="project-summary">A re-implementation of LoRA (Low-Rank Adaptation), a way to fine-tune a large language model by training a small set of added weights instead of the whole model.</p>
+								<p class="project-headline"><strong>Result:</strong> Matched the original paper’s accuracy within 1% while training about 0.24% of the parameters.</p>
+								<figure class="chart">
+									<table class="bar-chart">
+										<caption class="sr-only">Accuracy on two benchmark tasks: my re-implementation compared with the original LoRA paper.</caption>
+										<colgroup>
+											<col class="chart-col-task" />
+											<col class="chart-col-series" />
+											<col />
+										</colgroup>
+										<thead class="sr-only">
+											<tr>
+												<th scope="col">Task</th>
+												<th scope="col">Version</th>
+												<th scope="col">Accuracy</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr class="chart-group-start">
+												<th scope="rowgroup" rowspan="2">SST-2</th>
+												<td class="chart-series">My re-implementation</td>
+												<td class="chart-cell"><span class="chart-bar chart-bar-mine" style="--value: 94.38" aria-hidden="true"></span><span class="chart-value">94.38%</span></td>
+											</tr>
+											<tr>
+												<td class="chart-series">Original paper</td>
+												<td class="chart-cell"><span class="chart-bar chart-bar-paper" style="--value: 95.1" aria-hidden="true"></span><span class="chart-value">95.1%</span></td>
+											</tr>
+											<tr class="chart-group-start">
+												<th scope="rowgroup" rowspan="2">QNLI</th>
+												<td class="chart-series">My re-implementation</td>
+												<td class="chart-cell"><span class="chart-bar chart-bar-mine" style="--value: 92.81" aria-hidden="true"></span><span class="chart-value">92.81%</span></td>
+											</tr>
+											<tr>
+												<td class="chart-series">Original paper</td>
+												<td class="chart-cell"><span class="chart-bar chart-bar-paper" style="--value: 93.3" aria-hidden="true"></span><span class="chart-value">93.3%</span></td>
+											</tr>
+										</tbody>
+										<!-- Axis under the bars. Bars start at 0%, so small differences look small. Hidden from screen readers; the table rows carry the values. -->
+										<tfoot aria-hidden="true">
+											<tr>
+												<td colspan="2"></td>
+												<td class="chart-axis"><span style="--tick: 0">0%</span><span style="--tick: 50">50%</span><span style="--tick: 100">100%</span></td>
+											</tr>
+										</tfoot>
+									</table>
+									<p class="chart-legend" aria-hidden="true">
+										<span class="chart-key chart-bar-mine"></span>My re-implementation (solid)
+										<span class="chart-key chart-bar-paper"></span>Original paper (striped)
+									</p>
+									<figcaption>My re-implementation’s accuracy came within 1% of the original paper’s on two benchmark tasks: SST-2 (Stanford Sentiment Treebank, 94.38% vs. 95.1%) and QNLI (Question-answering Natural Language Inference, 92.81% vs. 93.3%).</figcaption>
+								</figure>
+								<ul class="tags" aria-label="Key technologies">
+									<li>Python</li>
+									<li>PyTorch</li>
+									<li>HuggingFace Transformers</li>
+									<li>CUDA</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Re-implemented LoRA by injecting trainable rank-8 low-rank adapters into frozen RoBERTa-base Q/V (query and value) attention projections for parameter-efficient fine-tuning on GLUE (General Language Understanding Evaluation) tasks.</li>
+										<li>Reproduced Table 2 benchmark results on SST-2, QNLI, and RTE (Recognizing Textual Entailment), matching the paper’s LoRA accuracy within 1% on SST-2 (94.38 vs 95.1) and QNLI (92.81 vs 93.3).</li>
+										<li>Matched full fine-tuning quality using only 294,912 trainable parameters (~0.24% of full fine-tuning’s 124M parameters), with reproducible experiment scripts and fixed seeds.</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> Python, PyTorch, HuggingFace Transformers, RoBERTa, LoRA, GLUE, CUDA</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/kych23/LoRA_Re-implementation">Source on GitHub<span class="sr-only"> for LoRA Re-Implementation</span></a></p>
+							</article>
+
+							<!-- Statline. Facts from ~/cs/personal/statline README and code. -->
+							<article class="project-card project-featured" id="statline">
+								<h3>Statline</h3>
+								<p class="project-meta">Personal project · Spring–Fall 2026 · Solo</p>
+								<p class="project-summary">Statline plugs into Claude so you can ask about fantasy football players, run a mock draft, or check your own Yahoo league, with answers based on my own machine-learning point forecasts.</p>
+								<p class="project-headline"><strong>Result:</strong> In backtests on the 2022–2025 seasons, its forecasts were off by 2.56 points per game on average, versus 2.75 for the best baseline it was compared against.</p>
+								<!-- Architecture read from ~/cs/personal/statline (README, src/statline/, Dockerfile, .github/workflows/). -->
+								<figure class="diagram">
+									<svg viewBox="0 0 590 220" role="img" aria-labelledby="statline-diagram-title">
+										<title id="statline-diagram-title">Statline architecture: NFL stats from nflverse train a LightGBM model; the model produces weekly projections; an MCP server on Google Cloud Run serves them to Claude chat. The MCP server also exchanges data with a user's Yahoo fantasy league.</title>
+										<g fill="#1c1d26" stroke="rgba(255,255,255,0.5)" stroke-width="1.5">
+											<rect x="10" y="30" width="96" height="60" rx="10" />
+											<rect x="128" y="30" width="96" height="60" rx="10" />
+											<rect x="246" y="30" width="96" height="60" rx="10" />
+											<rect x="364" y="30" width="96" height="60" rx="10" />
+											<rect x="482" y="30" width="96" height="60" rx="10" />
+											<rect x="364" y="140" width="96" height="60" rx="10" />
+										</g>
+										<g fill="#ffffff" font-family="Roboto, Helvetica, sans-serif" font-size="14" text-anchor="middle">
+											<text x="58" y="56">NFL stats</text>
+											<text x="58" y="74">(nflverse)</text>
+											<text x="176" y="56">LightGBM</text>
+											<text x="176" y="74">model</text>
+											<text x="294" y="56">Weekly</text>
+											<text x="294" y="74">projections</text>
+											<text x="412" y="56">MCP server</text>
+											<text x="412" y="74">(Cloud Run)</text>
+											<text x="530" y="56">Claude</text>
+											<text x="530" y="74">chat</text>
+											<text x="412" y="166">Yahoo</text>
+											<text x="412" y="184">league</text>
+										</g>
+										<g stroke="#e44c65" stroke-width="2">
+											<line x1="108" y1="60" x2="124" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="226" y1="60" x2="242" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="344" y1="60" x2="360" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="462" y1="60" x2="478" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="412" y1="96" x2="412" y2="134" marker-start="url(#arrowhead-both)" marker-end="url(#arrowhead-both)" />
+										</g>
+									</svg>
+									<figcaption>Every week, fresh NFL stats rebuild the forecasts, which Claude can look up to answer fantasy football questions, including about your own Yahoo league.</figcaption>
+								</figure>
+								<ul class="tags" aria-label="Key technologies">
+									<li>Python</li>
+									<li>LightGBM</li>
+									<li>FastMCP</li>
+									<li>Google Cloud Run</li>
+									<li>GitHub Actions</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Built an MCP (Model Context Protocol) server, publicly deployed on Google Cloud Run, that Claude can add as a connector.</li>
+										<li>Serves rest-of-season PPR (points per reception) points-per-game forecasts at the 10th, 50th, and 90th percentiles, from one LightGBM quantile model per percentile with per-position conformal calibration, trained on nflverse weekly data from 2016 on.</li>
+										<li>In a walk-forward backtest over the 2022–2025 seasons, mean absolute error was 2.56 overall (2.75 for the best baseline) and 3.34 on fantasy-relevant players (3.60 for the baseline); 80% of outcomes landed inside the 10th–90th percentile range.</li>
+										<li>Exposes six tools: player lookups and comparisons, rankings, 12-team mock drafts, and, after a read-only Yahoo sign-in (OAuth), league standings and rosters, free-agent rankings, and a delete-my-data tool.</li>
+										<li>A weekly GitHub Actions job rebuilds the projections and redeploys with a quality gate and automatic rollback; CI runs ruff, pyright, and pytest.</li>
+										<li>Encrypts Yahoo tokens (Fernet) and stores them in Firestore; runs within Google Cloud’s free tier.</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> Python, FastMCP, LightGBM, Scikit-learn, Pandas, PyArrow, nflreadpy, httpx, Docker, Google Cloud Run, Firestore, Secret Manager, Google Cloud Storage, GitHub Actions, uv, ruff, pyright, pytest</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/kych23/statline">Source on GitHub<span class="sr-only"> for Statline</span></a></p>
+							</article>
+
+							<!-- Syllaparse -->
+							<article class="project-card project-featured" id="syllaparse">
+								<h3>Syllaparse</h3>
+								<p class="project-meta">Personal project · Fall 2025 · Solo</p>
+								<p class="project-summary">A full-stack web app that pulls lecture schedules and exam dates out of PDF syllabi and adds them to Google Calendar.</p>
+								<p class="project-headline"><strong>What I learned:</strong> Many syllabi don’t state their dates in a form a program can reliably extract. Instead of guessing, Syllaparse flags events with missing dates so the user can confirm them before anything is added to the calendar.</p>
+								<!-- Architecture verified from github.com/khoanguyentran/syllaparse (frontend/src/app/api/upload/route.ts, backend/app/processing/parser.py, backend/app/database/, backend/app/routes/auth.py, frontend/src/components/general/CalendarExport.tsx). -->
+								<figure class="diagram">
+									<svg viewBox="0 0 590 220" role="img" aria-labelledby="syllaparse-diagram-title">
+										<title id="syllaparse-diagram-title">Syllaparse architecture: the Next.js app uploads a syllabus PDF to Google Cloud Storage; a FastAPI backend extracts its text with PyMuPDF and sends it to the OpenAI API, which returns lectures, assignments, and exams; results are stored in PostgreSQL; the student exports chosen events to Google Calendar.</title>
+										<g fill="#1c1d26" stroke="rgba(255,255,255,0.5)" stroke-width="1.5">
+											<rect x="10" y="30" width="96" height="60" rx="10" />
+											<rect x="128" y="30" width="96" height="60" rx="10" />
+											<rect x="246" y="30" width="96" height="60" rx="10" />
+											<rect x="364" y="30" width="96" height="60" rx="10" />
+											<rect x="482" y="30" width="96" height="60" rx="10" />
+											<rect x="246" y="140" width="96" height="60" rx="10" />
+										</g>
+										<g fill="#ffffff" font-family="Roboto, Helvetica, sans-serif" font-size="14" text-anchor="middle">
+											<text x="58" y="56">Next.js</text>
+											<text x="58" y="74">upload</text>
+											<text x="176" y="56">Cloud</text>
+											<text x="176" y="74">Storage</text>
+											<text x="294" y="56">FastAPI +</text>
+											<text x="294" y="74">PyMuPDF</text>
+											<text x="412" y="56">OpenAI</text>
+											<text x="412" y="74">parsing</text>
+											<text x="530" y="56">Google</text>
+											<text x="530" y="74">Calendar</text>
+											<text x="294" y="166">PostgreSQL</text>
+											<text x="294" y="184">(results)</text>
+										</g>
+										<g stroke="#e44c65" stroke-width="2">
+											<line x1="108" y1="60" x2="124" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="226" y1="60" x2="242" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="344" y1="60" x2="360" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="462" y1="60" x2="478" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="294" y1="96" x2="294" y2="134" marker-start="url(#arrowhead-both)" marker-end="url(#arrowhead-both)" />
+										</g>
+									</svg>
+									<figcaption>A student uploads a syllabus PDF, the backend pulls out its text and asks the OpenAI API to find lectures, assignments, and exams, and the student picks which events to add to Google Calendar.</figcaption>
+								</figure>
+								<ul class="tags" aria-label="Key technologies">
+									<li>Next.js</li>
+									<li>FastAPI</li>
+									<li>OpenAI API</li>
+									<li>PostgreSQL</li>
+									<li>Google Calendar API</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Used by over 100 students across multiple universities.</li>
+										<li>Reduced manual calendar entry time by 92%.</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> TypeScript, React.js, Next.js, Tailwind CSS, Python, FastAPI, SQLAlchemy, PostgreSQL, OpenAI API, PyMuPDF, Google Cloud Storage, Google Calendar/OAuth API</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/khoanguyentran/syllaparse">Source on GitHub<span class="sr-only"> for Syllaparse</span></a></p>
+							</article>
+							</section>
+
+							<!--
+								Tier 2: more projects. Compact cards in a 2-column grid (1 column on phones):
+								title, meta row, one-sentence summary, 3-4 key tags, "Details", GitHub link.
+							-->
+							<section class="project-tier" aria-labelledby="more-heading">
+								<h2 id="more-heading" class="tier-heading">More projects</h2>
+								<div class="project-grid">
+
+							<!-- Video Game Reviews Analysis -->
+							<article class="project-card" id="game-reviews">
+								<h3>Video Game Reviews Analysis</h3>
+								<p class="project-meta">Course project · Fall 2025 · Solo</p>
+								<p class="project-summary">A text analysis project comparing negative video game reviews whose writers still recommend the game with those who don’t.</p>
+								<ul class="tags" aria-label="Key technologies">
+									<li>Python</li>
+									<li>spaCy</li>
+									<li>NLTK</li>
+									<li>Scikit-learn</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Used natural language processing (NLP) and statistical modeling to compare the two groups of reviews.</li>
+										<li>Processed 371K Steam reviews using VADER (Valence Aware Dictionary and sEntiment Reasoner) sentiment analysis, filtered to 18,898 balanced negative reviews for classification.</li>
+										<li>Engineered lexicon-based features and applied LDA (Latent Dirichlet Allocation) topic modeling with 7 topics on a 5,000-word vocabulary to extract linguistic patterns.</li>
+										<li>Identified significant predictors: monetization mentions were 19% less frequent in recommended reviews (odds ratio: 0.82), and gameplay topics were 8.4x more likely.</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> Python, Pandas, NumPy, NLTK, spaCy, Scikit-learn, Jupyter, Matplotlib, Seaborn, Kaggle</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/kych23/r6-reviews-sentiment-analysis">Source on GitHub<span class="sr-only"> for Video Game Reviews Analysis</span></a></p>
+							</article>
+
+							<!-- Sentiment Text Analysis -->
+							<article class="project-card" id="sentiment">
+								<h3>Sentiment Text Analysis</h3>
+								<p class="project-meta">Course project · Fall 2024 · Developer (Team of 3)</p>
+								<p class="project-summary">A text classifier that predicts which of 28 emotions a piece of text expresses.</p>
+								<ul class="tags" aria-label="Key technologies">
+									<li>Python</li>
+									<li>Scikit-learn</li>
+									<li>Pandas</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Processed 15,000+ text samples to build a dataset.</li>
+										<li>Reached 74% prediction accuracy using stacked classifiers.</li>
+										<li>Engineered a feature extraction pipeline with lemmatization and stopword removal.</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> Python, Scikit-learn, NumPy, Pandas</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/kych23/sentiment-text-analysis">Source on GitHub<span class="sr-only"> for Sentiment Text Analysis</span></a></p>
+							</article>
+
+							<!-- CUDorms: removed from the page (Kyle's decision). Markup kept below; to restore, uncomment it.
+														<article class="project-card" id="cudorms">
+								<h3>CUDorms</h3>
+								<p class="project-meta">[Course project | Personal project] · [Season Year] · Team project, [My role: ...]</p>
+								<p class="project-summary">A full-stack web app, with a blog, where Cornell students can learn about campus dorms and their amenities.</p>
+								<ul class="tags" aria-label="Key technologies">
+									<li>React.js</li>
+									<li>Node.js</li>
+									<li>Express.js</li>
+									<li>MongoDB</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Built a full-stack MERN (MongoDB, Express, React, Node.js) application with real-time data updates.</li>
+										<li>Implemented state management with React Redux for a responsive user interface.</li>
+										<li>Developed JWT (JSON Web Token) authentication for secure user data.</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> React.js, MongoDB, Node.js, Express.js</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/aliu04/CUDorms">Source on GitHub<span class="sr-only"> for CUDorms</span></a></p>
+							</article>
+							-->
+
+							<!-- Latte Link (keeps its architecture diagram) -->
+							<article class="project-card" id="latte-link">
+								<h3>Latte Link</h3>
+								<p class="project-meta">Cornell AppDev Hack Challenge · Fall 2023 · Backend developer (Team of 4)</p>
+								<p class="project-summary">A mobile app that lets Cornell students schedule coffee chats with Cornell clubs, with calendar events, messaging, and email notifications.</p>
+								<figure class="diagram">
+									<svg viewBox="0 0 560 120" role="img" aria-labelledby="latte-link-diagram-title">
+										<title id="latte-link-diagram-title">Latte Link architecture: the mobile app sends requests to a Flask API, which reads from and writes to a SQLite database.</title>
+										<g fill="#1c1d26" stroke="rgba(255,255,255,0.5)" stroke-width="1.5">
+											<rect x="10" y="30" width="140" height="60" rx="10" />
+											<rect x="210" y="30" width="140" height="60" rx="10" />
+											<rect x="410" y="30" width="140" height="60" rx="10" />
+										</g>
+										<g fill="#ffffff" font-family="Roboto, Helvetica, sans-serif" font-size="16" text-anchor="middle">
+											<text x="80" y="65">Mobile app</text>
+											<text x="280" y="65">Flask API</text>
+											<text x="480" y="65">SQLite</text>
+										</g>
+										<g stroke="#e44c65" stroke-width="2" marker-end="url(#arrowhead)">
+											<line x1="152" y1="60" x2="206" y2="60" />
+											<line x1="352" y1="60" x2="406" y2="60" />
+										</g>
+									</svg>
+									<figcaption>The mobile app sends requests to a Flask API, which reads from and writes to a SQLite database.</figcaption>
+								</figure>
+								<ul class="tags" aria-label="Key technologies">
+									<li>Python</li>
+									<li>Flask</li>
+									<li>Docker</li>
+									<li>Google Cloud Platform</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Architected a backend with SQLite and REST APIs.</li>
+										<li>Integrated the SendGrid API for automated notifications.</li>
+										<li>Containerized and deployed the production backend with Docker and Google Cloud Platform.</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> Python, Flask, SQLite, SendGrid API, Docker, Google Cloud Platform</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/kych23/FA23-Cornell-AppDev-Hack-Challenge">Source on GitHub<span class="sr-only"> for Latte Link</span></a></p>
+							</article>
+
+								</div>
+							</section>
+
+						</div>
+					</div>
+				</div>
+
+			<!-- Footer (Contact) -->
+				<footer id="footer">
+					<h2 class="footer-heading">Contact</h2>
+					<p class="footer-email"><a href="mailto:kyleghchu@gmail.com">kyleghchu@gmail.com</a></p>
+					<ul class="icons">
+						<li><a href="https://www.linkedin.com/in/kych2204/" class="icon brands alt fa-linkedin-in" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
+						<li><a href="https://github.com/kych23" class="icon brands alt fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
+					</ul>
+					<ul class="copyright">
+						<li>&copy; 2026 Kyle Chu</li><li>Last updated November 2026</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</footer>
+
+		</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script src="assets/js/site.js"></script>
+
+	</body>
+</html>
