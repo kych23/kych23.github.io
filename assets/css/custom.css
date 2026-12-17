@@ -423,6 +423,30 @@ header.major p {
 	margin: 2px 0 0;
 }
 
+/* Two-paragraph answers (AWS "What I did"): small gap between paragraphs. */
+.timeline-facts dd p {
+	margin: 0 0 0.75em 0;
+}
+
+.timeline-facts dd p:last-child {
+	margin-bottom: 0;
+}
+
+/* Bulleted "What I did" / "Impact" lists: tight, with a little air between items. */
+.timeline-facts ul {
+	margin: 0;
+	padding-left: 1.2em;
+}
+
+.timeline-facts li {
+	padding-left: 0.3em;
+	margin-bottom: 0.35em;
+}
+
+.timeline-facts li:last-child {
+	margin-bottom: 0;
+}
+
 .timeline-media {
 	min-width: 0;
 }
@@ -1014,10 +1038,8 @@ figcaption {
 	text-align: left;
 }
 
-/* Readable line length (~70 characters), starting at the gallery's left edge.
-   In em, not ch: ch is the width of "0", wider than Roboto's average letter. */
+/* Spans the full gallery width so its edges line up with the photo columns (Kyle's choice). */
 .about-text {
-	max-width: 29em;
 	margin: 0 0 2em 0;
 	text-align: left;
 }
@@ -1047,6 +1069,11 @@ figcaption {
 .gallery li {
 	min-height: 0;
 	padding-left: 0;
+}
+
+/* Gallery captions read larger than the site's default figcaption (Kyle's choice). */
+.gallery figcaption {
+	font-size: 1em;
 }
 
 .gallery-featured {

@@ -11,7 +11,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Software and machine learning projects by Kyle Chu." />
 		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/custom.css" />
+		<link rel="stylesheet" href="assets/css/custom.css?v=4" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload">
@@ -23,8 +23,8 @@
 					<nav id="nav">
 						<ul>
 							<li><a href="index.html">Home</a></li>
-							<li><a href="experience.html">Experience</a></li>
 							<li><a href="projects.html" aria-current="page">Projects</a></li>
+							<li><a href="experience.html">Experience</a></li>
 							<li><a href="about.html">Beyond Work</a></li>
 							<li><a href="#footer">Contact</a></li>
 							<li><a href="resume.html" class="button primary">Résumé</a></li>
@@ -61,7 +61,87 @@
 								visual, 4-5 key tags, "Details" (jargon, remaining results, full stack), links.
 							-->
 							<section class="project-tier" aria-labelledby="featured-heading">
-								<h2 id="featured-heading" class="tier-heading">Featured</h2>
+								<h2 id="featured-heading" class="tier-heading">Selected Projects</h2>
+
+							<!-- Statline. Facts from ~/cs/personal/statline README and code. -->
+							<article class="project-card project-featured" id="statline">
+								<h3>Statline</h3>
+								<p class="project-meta">Personal project · Spring–Fall 2026 · Solo</p>
+								<p class="project-summary">Statline plugs into Claude so you can ask about fantasy football players, run a mock draft, or check your own Yahoo league, with answers based on my own machine learning algorithms.</p>
+								<p class="project-headline"><strong>Result:</strong> In backtests on the 2022–2025 seasons, its forecasts were off by 2.56 points per game on average, versus 2.75 for the best baseline it was compared against.</p>
+								<!-- Architecture read from ~/cs/personal/statline (README, src/statline/, Dockerfile, .github/workflows/). -->
+								<figure class="diagram">
+									<svg viewBox="0 0 600 440" role="img" aria-labelledby="statline-diagram-title">
+										<title id="statline-diagram-title">How Statline works, in three layers. Data engineering: it automatically pulls NFL data every week, then cleans the data and selects key features. Machine learning: it trains and tunes LightGBM models that predict each player's fantasy points per game. Software engineering: a cloud-hosted MCP server answers questions in Claude chat and exchanges data with your own Yahoo fantasy league.</title>
+										<!-- Layer labels (right-aligned so the connectors between rows stay clear) -->
+										<g fill="rgba(255,255,255,0.75)" font-family="Roboto, Helvetica, sans-serif" font-size="12" font-weight="bold" letter-spacing="1.5" text-anchor="end">
+											<text x="590" y="22">DATA ENGINEERING</text>
+											<text x="590" y="142">MACHINE LEARNING</text>
+											<text x="590" y="262">SOFTWARE ENGINEERING</text>
+										</g>
+										<g fill="#1c1d26" stroke="rgba(255,255,255,0.5)" stroke-width="1.5">
+											<rect x="40" y="32" width="220" height="56" rx="10" />
+											<rect x="340" y="32" width="220" height="56" rx="10" />
+											<rect x="40" y="152" width="220" height="56" rx="10" />
+											<rect x="340" y="152" width="220" height="56" rx="10" />
+											<rect x="40" y="272" width="220" height="56" rx="10" />
+											<rect x="340" y="272" width="220" height="56" rx="10" />
+											<rect x="40" y="376" width="220" height="56" rx="10" />
+										</g>
+										<g fill="#ffffff" font-family="Roboto, Helvetica, sans-serif" font-size="14" text-anchor="middle">
+											<text x="150" y="56">Automatically pulls NFL</text>
+											<text x="150" y="74">data every week</text>
+											<text x="450" y="56">Cleans data and</text>
+											<text x="450" y="74">selects key features</text>
+											<text x="150" y="176">Trains and tunes</text>
+											<text x="150" y="194">LightGBM models</text>
+											<text x="450" y="176">Predicts each player&rsquo;s</text>
+											<text x="450" y="194">fantasy points per game</text>
+											<text x="150" y="296">Cloud-hosted</text>
+											<text x="150" y="314">MCP server</text>
+											<text x="450" y="296">Answers questions</text>
+											<text x="450" y="314">in Claude chat</text>
+											<text x="150" y="400">Your Yahoo</text>
+											<text x="150" y="418">fantasy league</text>
+										</g>
+										<g stroke="#e44c65" stroke-width="2" fill="none">
+											<!-- Within each layer -->
+											<line x1="262" y1="60" x2="336" y2="60" marker-end="url(#arrowhead)" />
+											<line x1="262" y1="180" x2="336" y2="180" marker-end="url(#arrowhead)" />
+											<line x1="262" y1="300" x2="336" y2="300" marker-end="url(#arrowhead)" />
+											<!-- From one layer down to the next -->
+											<path d="M450 90 V112 H150 V148" marker-end="url(#arrowhead)" />
+											<path d="M450 210 V232 H150 V268" marker-end="url(#arrowhead)" />
+											<!-- MCP server and Yahoo exchange data both ways -->
+											<line x1="150" y1="336" x2="150" y2="370" marker-start="url(#arrowhead-both)" marker-end="url(#arrowhead-both)" />
+										</g>
+									</svg>
+									<figcaption>Every week, Statline pulls new NFL data, updates its forecasts, and makes them available in Claude chat through an MCP server, including for your own Yahoo league.</figcaption>
+								</figure>
+								<ul class="tags" aria-label="Key technologies">
+									<li>Python</li>
+									<li>LightGBM</li>
+									<li>FastMCP</li>
+									<li>Google Cloud Run</li>
+									<li>GitHub Actions</li>
+								</ul>
+								<details class="project-details">
+									<summary>
+										Details
+										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+									</summary>
+									<ul>
+										<li>Built an MCP (Model Context Protocol) server, publicly deployed on Google Cloud Run, that Claude can add as a connector.</li>
+										<li>Serves rest-of-season PPR (points per reception) points-per-game forecasts at the 10th, 50th, and 90th percentiles, from one LightGBM quantile model per percentile with per-position conformal calibration, trained on nflverse weekly data from 2016 on.</li>
+										<li>In a walk-forward backtest over the 2022–2025 seasons, mean absolute error was 2.56 overall (2.75 for the best baseline) and 3.34 on fantasy-relevant players (3.60 for the baseline); 80% of outcomes landed inside the 10th–90th percentile range.</li>
+										<li>Exposes six tools: player lookups and comparisons, rankings, 12-team mock drafts, and, after a read-only Yahoo sign-in (OAuth), league standings and rosters, free-agent rankings, and a delete-my-data tool.</li>
+										<li>A weekly GitHub Actions job rebuilds the projections and redeploys with a quality gate and automatic rollback; CI runs ruff, pyright, and pytest.</li>
+										<li>Encrypts Yahoo tokens (Fernet) and stores them in Firestore. Runs in Google Cloud</li>
+									</ul>
+									<p class="project-stack"><strong>Full stack:</strong> Python, FastMCP, LightGBM, Scikit-learn, Pandas, PyArrow, nflreadpy, httpx, Docker, Google Cloud Run, Firestore, Secret Manager, Google Cloud Storage, GitHub Actions, uv, ruff, pyright, pytest</p>
+								</details>
+								<p class="project-links"><a href="https://github.com/kych23/statline">Source on GitHub<span class="sr-only"> for Statline</span></a></p>
+							</article>
 
 							<!-- LoRA Re-Implementation -->
 							<article class="project-card project-featured" id="lora">
@@ -137,73 +217,6 @@
 									<p class="project-stack"><strong>Full stack:</strong> Python, PyTorch, HuggingFace Transformers, RoBERTa, LoRA, GLUE, CUDA</p>
 								</details>
 								<p class="project-links"><a href="https://github.com/kych23/LoRA_Re-implementation">Source on GitHub<span class="sr-only"> for LoRA Re-Implementation</span></a></p>
-							</article>
-
-							<!-- Statline. Facts from ~/cs/personal/statline README and code. -->
-							<article class="project-card project-featured" id="statline">
-								<h3>Statline</h3>
-								<p class="project-meta">Personal project · Spring–Fall 2026 · Solo</p>
-								<p class="project-summary">Statline plugs into Claude so you can ask about fantasy football players, run a mock draft, or check your own Yahoo league, with answers based on my own machine-learning point forecasts.</p>
-								<p class="project-headline"><strong>Result:</strong> In backtests on the 2022–2025 seasons, its forecasts were off by 2.56 points per game on average, versus 2.75 for the best baseline it was compared against.</p>
-								<!-- Architecture read from ~/cs/personal/statline (README, src/statline/, Dockerfile, .github/workflows/). -->
-								<figure class="diagram">
-									<svg viewBox="0 0 590 220" role="img" aria-labelledby="statline-diagram-title">
-										<title id="statline-diagram-title">Statline architecture: NFL stats from nflverse train a LightGBM model; the model produces weekly projections; an MCP server on Google Cloud Run serves them to Claude chat. The MCP server also exchanges data with a user's Yahoo fantasy league.</title>
-										<g fill="#1c1d26" stroke="rgba(255,255,255,0.5)" stroke-width="1.5">
-											<rect x="10" y="30" width="96" height="60" rx="10" />
-											<rect x="128" y="30" width="96" height="60" rx="10" />
-											<rect x="246" y="30" width="96" height="60" rx="10" />
-											<rect x="364" y="30" width="96" height="60" rx="10" />
-											<rect x="482" y="30" width="96" height="60" rx="10" />
-											<rect x="364" y="140" width="96" height="60" rx="10" />
-										</g>
-										<g fill="#ffffff" font-family="Roboto, Helvetica, sans-serif" font-size="14" text-anchor="middle">
-											<text x="58" y="56">NFL stats</text>
-											<text x="58" y="74">(nflverse)</text>
-											<text x="176" y="56">LightGBM</text>
-											<text x="176" y="74">model</text>
-											<text x="294" y="56">Weekly</text>
-											<text x="294" y="74">projections</text>
-											<text x="412" y="56">MCP server</text>
-											<text x="412" y="74">(Cloud Run)</text>
-											<text x="530" y="56">Claude</text>
-											<text x="530" y="74">chat</text>
-											<text x="412" y="166">Yahoo</text>
-											<text x="412" y="184">league</text>
-										</g>
-										<g stroke="#e44c65" stroke-width="2">
-											<line x1="108" y1="60" x2="124" y2="60" marker-end="url(#arrowhead)" />
-											<line x1="226" y1="60" x2="242" y2="60" marker-end="url(#arrowhead)" />
-											<line x1="344" y1="60" x2="360" y2="60" marker-end="url(#arrowhead)" />
-											<line x1="462" y1="60" x2="478" y2="60" marker-end="url(#arrowhead)" />
-											<line x1="412" y1="96" x2="412" y2="134" marker-start="url(#arrowhead-both)" marker-end="url(#arrowhead-both)" />
-										</g>
-									</svg>
-									<figcaption>Every week, fresh NFL stats rebuild the forecasts, which Claude can look up to answer fantasy football questions, including about your own Yahoo league.</figcaption>
-								</figure>
-								<ul class="tags" aria-label="Key technologies">
-									<li>Python</li>
-									<li>LightGBM</li>
-									<li>FastMCP</li>
-									<li>Google Cloud Run</li>
-									<li>GitHub Actions</li>
-								</ul>
-								<details class="project-details">
-									<summary>
-										Details
-										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
-									</summary>
-									<ul>
-										<li>Built an MCP (Model Context Protocol) server, publicly deployed on Google Cloud Run, that Claude can add as a connector.</li>
-										<li>Serves rest-of-season PPR (points per reception) points-per-game forecasts at the 10th, 50th, and 90th percentiles, from one LightGBM quantile model per percentile with per-position conformal calibration, trained on nflverse weekly data from 2016 on.</li>
-										<li>In a walk-forward backtest over the 2022–2025 seasons, mean absolute error was 2.56 overall (2.75 for the best baseline) and 3.34 on fantasy-relevant players (3.60 for the baseline); 80% of outcomes landed inside the 10th–90th percentile range.</li>
-										<li>Exposes six tools: player lookups and comparisons, rankings, 12-team mock drafts, and, after a read-only Yahoo sign-in (OAuth), league standings and rosters, free-agent rankings, and a delete-my-data tool.</li>
-										<li>A weekly GitHub Actions job rebuilds the projections and redeploys with a quality gate and automatic rollback; CI runs ruff, pyright, and pytest.</li>
-										<li>Encrypts Yahoo tokens (Fernet) and stores them in Firestore; runs within Google Cloud’s free tier.</li>
-									</ul>
-									<p class="project-stack"><strong>Full stack:</strong> Python, FastMCP, LightGBM, Scikit-learn, Pandas, PyArrow, nflreadpy, httpx, Docker, Google Cloud Run, Firestore, Secret Manager, Google Cloud Storage, GitHub Actions, uv, ruff, pyright, pytest</p>
-								</details>
-								<p class="project-links"><a href="https://github.com/kych23/statline">Source on GitHub<span class="sr-only"> for Statline</span></a></p>
 							</article>
 
 							<!-- Syllaparse -->

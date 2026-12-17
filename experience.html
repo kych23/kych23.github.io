@@ -10,7 +10,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/custom.css" />
+		<link rel="stylesheet" href="assets/css/custom.css?v=4" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload">
@@ -22,8 +22,8 @@
 					<nav id="nav">
 						<ul>
 							<li><a href="index.html">Home</a></li>
-							<li><a href="experience.html" aria-current="page">Experience</a></li>
 							<li><a href="projects.html">Projects</a></li>
+							<li><a href="experience.html" aria-current="page">Experience</a></li>
 							<li><a href="about.html">Beyond Work</a></li>
 							<li><a href="#footer">Contact</a></li>
 							<li><a href="resume.html" class="button primary">Résumé</a></li>
@@ -96,9 +96,22 @@
 											<div class="timeline-body">
 												<dl class="timeline-facts">
 													<dt>What I did</dt>
-													<dd>I built an employee-identification feature for Amazon Just Walk Out, the checkout-free shopping technology. It connected three Kotlin services using AWS SQS, SNS, S3, and DynamoDB, along with a Python computer vision pipeline.</dd>
+													<dd>
+														<p>Amazon Just Walk Out lets shoppers take items off the shelf and leave without a checkout line, then bills them automatically. Store employees walk the same aisles, and when the system couldn’t tell them apart from shoppers, their sessions added noise to the manual reviews that check whether customers were billed correctly.</p>
+														<ul>
+															<li>Designed and built a feature that recognizes employee sessions, end to end.</li>
+															<li>Wrote the design docs.</li>
+															<li>Connected new Kotlin and Python features to the existing system.</li>
+															<li>Collected my own data to test and tune the computer vision models.</li>
+														</ul>
+													</dd>
 													<dt>Impact</dt>
-													<dd>In testing, it identified 91% of employee sessions with zero false positives, and a downstream team projects it will cut manual review by about 70% across 450 stores.</dd>
+													<dd>
+														<ul>
+															<li>Caught 91% of employee sessions in testing, without mistaking a single shopper for an employee.</li>
+															<li>The team that runs the manual reviews estimates it will cut that work by about 70% across 450 stores.</li>
+														</ul>
+													</dd>
 												</dl>
 												<div class="timeline-media">
 													<div class="timeline-photo">
@@ -110,7 +123,8 @@
 														Personal reflection
 														<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 													</summary>
-													<p>During one of my design reviews, an engineer pushed back on where I triggered my feature in the pipeline. I had proposed later in the pipeline, and he thought it should be earlier. Instead of just picking one, we talked it through with more engineers, and they agreed my spot made sense for now but asked me to build it so the trigger could be moved later. That changed how I think about design.</p>
+													<p>During one of my design reviews, an engineer pushed back on where I triggered my feature in the pipeline. I had proposed later in the pipeline, and he thought it should be earlier. Instead of just picking one, we talked it through with more engineers, and they agreed my spot made sense for now but asked me to build it so the trigger could be moved later. That changed how I think about design. </p>
+													<p>One of the most technically challenging parts was the machine learning. Some results looked nothing like I expected, so I dug into the image embeddings to see which parts of a photo the models picked up on, and how the clusters of people were forming. Combining several clustering and similarity methods is what moved the results. The goal was zero false positives, never mistaking a shopper for an employee, while still catching enough employees to be useful.</p>
 												</details>
 											</div>
 										</div>
@@ -128,9 +142,18 @@
 											<div class="timeline-body timeline-text-only">
 												<dl class="timeline-facts">
 													<dt>What I did</dt>
-													<dd>I helped teach 170+ students in Cornell’s computer vision course through office hours, and worked on PyTorch assignments covering neural networks and image segmentation.</dd>
+													<dd>
+														<ul>
+															<li>Held office hours for 170+ students in Cornell’s Computer Vision course (CS 4670), explaining technical ideas and assisting students with coursework.</li>
+															<li>Wrote starter code and handouts for some of the course’s PyTorch assignments.</li>
+														</ul>
+													</dd>
 													<dt>Impact</dt>
-													<dd>I helped standardize grading across our 20-person course staff so every student got consistent feedback.</dd>
+													<dd>
+														<ul>
+															<li>Every student in the course worked from the starter code and handouts I wrote for those assignments.</li>
+														</ul>
+													</dd>
 												</dl>
 												<details class="timeline-reflection">
 													<summary>
@@ -155,9 +178,21 @@
 											<div class="timeline-body timeline-text-only">
 												<dl class="timeline-facts">
 													<dt>What I did</dt>
-													<dd>I built an AI workflow builder with FastAPI, React, and LangChain that let construction firms automate their document review without the need for technical expertise.</dd>
+													<dd>
+														<p>At architecture, engineering, and construction (AEC) firms, submittal review is slow, manual work. Before anything gets built, contractors send product documents to architects, who check them against the project’s specs, often over several rounds of back-and-forth. With my work, users can build workflows such as uploading two PDFs, pulling out their text, and having an AI model compare them.</p>
+														<ul>
+															<li>Built the front end of Nonlinear’s AI workflow builder in React.</li>
+															<li>Built parts of its FastAPI and LangChain backend, including PDF parsing.</li>
+														</ul>
+													</dd>
 													<dt>Impact</dt>
-													<dd>Two architecture and construction firms tested the product and loved the effectiveness and intuitivity of the product.</dd>
+													<dd>
+														<ul>
+															<li>Two AEC firms tested the builder and gave positive feedback.</li>
+															<li>Enabled non-technical users to leverage AI for automating repetitive tasks.</li>
+															<li>Their main request was a way to look back at past workflow runs, so I built an execution history viewer.</li>
+														</ul>
+													</dd>
 												</dl>
 												<details class="timeline-reflection">
 													<summary>
@@ -182,9 +217,19 @@
 											<div class="timeline-body">
 												<dl class="timeline-facts">
 													<dt>What I did</dt>
-													<dd>I redesigned every page of our chapter's website and added a donation page using Next.js and React.</dd>
+													<dd>
+														<ul>
+															<li>Redesigned every page of our chapter’s website using Next.js and React.</li>
+															<li>Added a donation page.</li>
+														</ul>
+													</dd>
 													<dt>Impact</dt>
-													<dd>The chapter still uses the site to recruit new members every rush season, and alumni can now donate online.</dd>
+													<dd>
+														<ul>
+															<li>The chapter still uses the site to recruit new members every rush season.</li>
+															<li>Alumni can now donate online.</li>
+														</ul>
+													</dd>
 												</dl>
 												<div class="timeline-media">
 													<div class="timeline-photo">
@@ -219,9 +264,19 @@
 											<div class="timeline-body">
 												<dl class="timeline-facts">
 													<dt>What I did</dt>
-													<dd>I built our team's 2024 competition website with five other people using HTML, CSS, and JavaScript. It was our official project submission for the iGEM Grand Jamboree, an international synthetic biology competition.</dd>
+													<dd>
+														<ul>
+															<li>Built our team’s 2024 competition website with five other people, using HTML, CSS, and JavaScript.</li>
+															<li>The site was our official project submission for the iGEM Grand Jamboree, an international synthetic biology competition.</li>
+														</ul>
+													</dd>
 													<dt>Impact</dt>
-													<dd>The site showed our Oncurex research to the judges, and our team won a Gold Medal at the 2024 Jamboree.</dd>
+													<dd>
+														<ul>
+															<li>The site showed our Oncurex research to the judges.</li>
+															<li>Our team won a Gold Medal at the 2024 Jamboree.</li>
+														</ul>
+													</dd>
 												</dl>
 												<div class="timeline-media">
 													<div class="timeline-photo">
