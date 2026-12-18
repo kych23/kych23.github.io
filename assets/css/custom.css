@@ -535,7 +535,23 @@ header.major p {
 	transform: rotate(180deg);
 }
 
-.timeline-reflection p {
+.reflection-video {
+	display: block;
+	width: 100%;
+	max-width: 42rem;
+	aspect-ratio: 16 / 9;
+	background: black;
+	border-radius: var(--radius);
+}
+
+.transcript summary {
+	color: var(--text);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.timeline-reflection > p,
+.transcript-body {
 	margin: 4px 0 2px;
 	padding: 16px 20px;
 	background: var(--surface);
@@ -543,6 +559,14 @@ header.major p {
 	border-left: 3px solid var(--accent);
 	border-radius: 10px;
 	line-height: 1.65;
+}
+
+.transcript-body p {
+	margin: 0;
+}
+
+.transcript-body p + p {
+	margin-top: 1em;
 }
 
 /* Smooth open/close where ::details-content is supported; others snap open. */

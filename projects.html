@@ -37,7 +37,7 @@
 					<div class="container">
 						<header class="major">
 							<h1>Projects</h1>
-							<p>Software and machine learning projects from courses, hackathons, and my own time.</p>
+							<p>Software and machine learning projects I’ve built for classes, hackathons, and on my own.</p>
 						</header>
 
 						<div class="content-narrow">
@@ -67,8 +67,8 @@
 							<article class="project-card project-featured" id="statline">
 								<h3>Statline</h3>
 								<p class="project-meta">Personal project · Spring–Fall 2026 · Solo</p>
-								<p class="project-summary">Statline plugs into Claude so you can ask about fantasy football players, run a mock draft, or check your own Yahoo league, with answers based on my own machine learning algorithms.</p>
-								<p class="project-headline"><strong>Result:</strong> In backtests on the 2022–2025 seasons, its forecasts were off by 2.56 points per game on average, versus 2.75 for the best baseline it was compared against.</p>
+								<p class="project-summary">Statline is a fantasy football assistant that lives inside Claude. You can ask it about players, run a mock draft, or check on your own Yahoo league, and the answers come from machine learning models I trained myself.</p>
+								<p class="project-headline"><strong>Result:</strong> I backtested it on the 2022–2025 seasons. On average, its forecasts were off by 2.56 points per game, compared to 2.75 for the best baseline I tested against.</p>
 								<!-- Architecture read from ~/cs/personal/statline (README, src/statline/, Dockerfile, .github/workflows/). -->
 								<figure class="diagram">
 									<svg viewBox="0 0 600 440" role="img" aria-labelledby="statline-diagram-title">
@@ -116,7 +116,7 @@
 											<line x1="150" y1="336" x2="150" y2="370" marker-start="url(#arrowhead-both)" marker-end="url(#arrowhead-both)" />
 										</g>
 									</svg>
-									<figcaption>Every week, Statline pulls new NFL data, updates its forecasts, and makes them available in Claude chat through an MCP server, including for your own Yahoo league.</figcaption>
+									<figcaption>Every week, Statline pulls new NFL data, updates its forecasts, and serves them to Claude through an MCP server, including for your own Yahoo league.</figcaption>
 								</figure>
 								<ul class="tags" aria-label="Key technologies">
 									<li>Python</li>
@@ -131,12 +131,12 @@
 										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 									</summary>
 									<ul>
-										<li>Built an MCP (Model Context Protocol) server, publicly deployed on Google Cloud Run, that Claude can add as a connector.</li>
-										<li>Serves rest-of-season PPR (points per reception) points-per-game forecasts at the 10th, 50th, and 90th percentiles, from one LightGBM quantile model per percentile with per-position conformal calibration, trained on nflverse weekly data from 2016 on.</li>
-										<li>In a walk-forward backtest over the 2022–2025 seasons, mean absolute error was 2.56 overall (2.75 for the best baseline) and 3.34 on fantasy-relevant players (3.60 for the baseline); 80% of outcomes landed inside the 10th–90th percentile range.</li>
-										<li>Exposes six tools: player lookups and comparisons, rankings, 12-team mock drafts, and, after a read-only Yahoo sign-in (OAuth), league standings and rosters, free-agent rankings, and a delete-my-data tool.</li>
-										<li>A weekly GitHub Actions job rebuilds the projections and redeploys with a quality gate and automatic rollback; CI runs ruff, pyright, and pytest.</li>
-										<li>Encrypts Yahoo tokens (Fernet) and stores them in Firestore. Runs in Google Cloud</li>
+										<li>I built it as an MCP (Model Context Protocol) server and deployed it publicly on Google Cloud Run, so anyone can add it to Claude as a connector.</li>
+										<li>For every player, it forecasts rest-of-season PPR (points per reception) points per game at three levels: a low end (10th percentile), a median, and a high end (90th percentile). Each level has its own LightGBM model trained on nflverse weekly data from 2016 on. I calibrated the ranges separately for each position (conformal calibration).</li>
+										<li>In a walk-forward backtest over 2022–2025, the average error was 2.56 points per game (2.75 for the best baseline). For fantasy-relevant players it was 3.34 (3.60 for the baseline). 80% of actual results landed inside the predicted low-to-high range.</li>
+										<li>Claude gets six tools: player lookups and comparisons, rankings, and 12-team mock drafts. If you sign in to Yahoo (read-only OAuth), it also gets league standings and rosters, free-agent rankings, and a tool to delete your data.</li>
+										<li>A GitHub Actions job rebuilds the projections every week. It only redeploys if they pass a quality check, and it rolls back automatically if the new version fails. Every code change also goes through linting, type checking, and tests (ruff, pyright, pytest).</li>
+										<li>Yahoo sign-in tokens are encrypted (Fernet) and stored in Firestore. The whole thing runs on Google Cloud’s free tier.</li>
 									</ul>
 									<p class="project-stack"><strong>Full stack:</strong> Python, FastMCP, LightGBM, Scikit-learn, Pandas, PyArrow, nflreadpy, httpx, Docker, Google Cloud Run, Firestore, Secret Manager, Google Cloud Storage, GitHub Actions, uv, ruff, pyright, pytest</p>
 								</details>
@@ -147,8 +147,8 @@
 							<article class="project-card project-featured" id="lora">
 								<h3>LoRA Re-Implementation</h3>
 								<p class="project-meta">Course project, CS 4782 · Spring 2026 · Main developer (Team of 2)</p>
-								<p class="project-summary">A re-implementation of LoRA (Low-Rank Adaptation), a way to fine-tune a large language model by training a small set of added weights instead of the whole model.</p>
-								<p class="project-headline"><strong>Result:</strong> Matched the original paper’s accuracy within 1% while training about 0.24% of the parameters.</p>
+								<p class="project-summary">LoRA (Low-Rank Adaptation) is a way to fine-tune a large language model by training a small set of added weights instead of the whole model. My teammate and I re-implemented it from the original paper and tried to reproduce its results.</p>
+								<p class="project-headline"><strong>Result:</strong> My version came within 1% of the paper’s accuracy while training only about 0.24% of the model’s parameters.</p>
 								<figure class="chart">
 									<table class="bar-chart">
 										<caption class="sr-only">Accuracy on two benchmark tasks: my re-implementation compared with the original LoRA paper.</caption>
@@ -196,7 +196,7 @@
 										<span class="chart-key chart-bar-mine"></span>My re-implementation (solid)
 										<span class="chart-key chart-bar-paper"></span>Original paper (striped)
 									</p>
-									<figcaption>My re-implementation’s accuracy came within 1% of the original paper’s on two benchmark tasks: SST-2 (Stanford Sentiment Treebank, 94.38% vs. 95.1%) and QNLI (Question-answering Natural Language Inference, 92.81% vs. 93.3%).</figcaption>
+									<figcaption>On two benchmark tasks, my accuracy came within 1% of the paper’s: SST-2 (Stanford Sentiment Treebank), 94.38% vs. 95.1%, and QNLI (Question-answering Natural Language Inference), 92.81% vs. 93.3%.</figcaption>
 								</figure>
 								<ul class="tags" aria-label="Key technologies">
 									<li>Python</li>
@@ -210,9 +210,9 @@
 										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 									</summary>
 									<ul>
-										<li>Re-implemented LoRA by injecting trainable rank-8 low-rank adapters into frozen RoBERTa-base Q/V (query and value) attention projections for parameter-efficient fine-tuning on GLUE (General Language Understanding Evaluation) tasks.</li>
-										<li>Reproduced Table 2 benchmark results on SST-2, QNLI, and RTE (Recognizing Textual Entailment), matching the paper’s LoRA accuracy within 1% on SST-2 (94.38 vs 95.1) and QNLI (92.81 vs 93.3).</li>
-										<li>Matched full fine-tuning quality using only 294,912 trainable parameters (~0.24% of full fine-tuning’s 124M parameters), with reproducible experiment scripts and fixed seeds.</li>
+										<li>I added small trainable low-rank adapters (rank 8) to the query and value attention layers of a frozen RoBERTa-base model, then fine-tuned it on GLUE (General Language Understanding Evaluation) tasks.</li>
+										<li>I reproduced the paper’s Table 2 results on SST-2, QNLI, and RTE (Recognizing Textual Entailment). I landed within 1% of its LoRA accuracy on SST-2 (94.38 vs. 95.1) and QNLI (92.81 vs. 93.3).</li>
+										<li>It matched full fine-tuning quality while training only 294,912 parameters, about 0.24% of the 124M that full fine-tuning updates. The experiment scripts use fixed seeds, so anyone can rerun them.</li>
 									</ul>
 									<p class="project-stack"><strong>Full stack:</strong> Python, PyTorch, HuggingFace Transformers, RoBERTa, LoRA, GLUE, CUDA</p>
 								</details>
@@ -223,8 +223,8 @@
 							<article class="project-card project-featured" id="syllaparse">
 								<h3>Syllaparse</h3>
 								<p class="project-meta">Personal project · Fall 2025 · Solo</p>
-								<p class="project-summary">A full-stack web app that pulls lecture schedules and exam dates out of PDF syllabi and adds them to Google Calendar.</p>
-								<p class="project-headline"><strong>What I learned:</strong> Many syllabi don’t state their dates in a form a program can reliably extract. Instead of guessing, Syllaparse flags events with missing dates so the user can confirm them before anything is added to the calendar.</p>
+								<p class="project-summary">A web app that reads a class syllabus PDF and puts the lectures, assignments, and exams on your Google Calendar.</p>
+								<p class="project-headline"><strong>What I learned:</strong> A lot of syllabi don’t list their dates in a way a program can reliably pick up. Rather than have it guess, Syllaparse flags any event that’s missing a date, so the student can confirm it before anything goes on their calendar.</p>
 								<!-- Architecture verified from github.com/khoanguyentran/syllaparse (frontend/src/app/api/upload/route.ts, backend/app/processing/parser.py, backend/app/database/, backend/app/routes/auth.py, frontend/src/components/general/CalendarExport.tsx). -->
 								<figure class="diagram">
 									<svg viewBox="0 0 590 220" role="img" aria-labelledby="syllaparse-diagram-title">
@@ -259,7 +259,7 @@
 											<line x1="294" y1="96" x2="294" y2="134" marker-start="url(#arrowhead-both)" marker-end="url(#arrowhead-both)" />
 										</g>
 									</svg>
-									<figcaption>A student uploads a syllabus PDF, the backend pulls out its text and asks the OpenAI API to find lectures, assignments, and exams, and the student picks which events to add to Google Calendar.</figcaption>
+									<figcaption>A student uploads a syllabus PDF. The backend pulls out the text and asks the OpenAI API to find the lectures, assignments, and exams. Then the student picks which ones to add to Google Calendar.</figcaption>
 								</figure>
 								<ul class="tags" aria-label="Key technologies">
 									<li>Next.js</li>
@@ -274,8 +274,8 @@
 										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 									</summary>
 									<ul>
-										<li>Used by over 100 students across multiple universities.</li>
-										<li>Reduced manual calendar entry time by 92%.</li>
+										<li>Over 100 students at multiple universities have used it.</li>
+										<li>Cut the time spent entering dates into a calendar by hand by 92%.</li>
 									</ul>
 									<p class="project-stack"><strong>Full stack:</strong> TypeScript, React.js, Next.js, Tailwind CSS, Python, FastAPI, SQLAlchemy, PostgreSQL, OpenAI API, PyMuPDF, Google Cloud Storage, Google Calendar/OAuth API</p>
 								</details>
@@ -295,7 +295,7 @@
 							<article class="project-card" id="game-reviews">
 								<h3>Video Game Reviews Analysis</h3>
 								<p class="project-meta">Course project · Fall 2025 · Solo</p>
-								<p class="project-summary">A text analysis project comparing negative video game reviews whose writers still recommend the game with those who don’t.</p>
+								<p class="project-summary">Some Steam reviewers leave a negative review but still recommend the game. I wanted to know what separates them from the ones who don’t, so I compared how the two groups write.</p>
 								<ul class="tags" aria-label="Key technologies">
 									<li>Python</li>
 									<li>spaCy</li>
@@ -308,10 +308,10 @@
 										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 									</summary>
 									<ul>
-										<li>Used natural language processing (NLP) and statistical modeling to compare the two groups of reviews.</li>
-										<li>Processed 371K Steam reviews using VADER (Valence Aware Dictionary and sEntiment Reasoner) sentiment analysis, filtered to 18,898 balanced negative reviews for classification.</li>
-										<li>Engineered lexicon-based features and applied LDA (Latent Dirichlet Allocation) topic modeling with 7 topics on a 5,000-word vocabulary to extract linguistic patterns.</li>
-										<li>Identified significant predictors: monetization mentions were 19% less frequent in recommended reviews (odds ratio: 0.82), and gameplay topics were 8.4x more likely.</li>
+										<li>Used natural language processing (NLP) and statistical modeling to compare the two groups.</li>
+										<li>Started with 371K Steam reviews and used VADER (Valence Aware Dictionary and sEntiment Reasoner) sentiment scores to narrow them down to 18,898 negative reviews, balanced between the two groups.</li>
+										<li>Built word-list (lexicon) features and ran LDA (Latent Dirichlet Allocation) topic modeling with 7 topics on a 5,000-word vocabulary to find patterns in how people wrote.</li>
+										<li>Recommended reviews mentioned monetization 19% less often (odds ratio 0.82), and gameplay topics were 8.4x more likely to come up.</li>
 									</ul>
 									<p class="project-stack"><strong>Full stack:</strong> Python, Pandas, NumPy, NLTK, spaCy, Scikit-learn, Jupyter, Matplotlib, Seaborn, Kaggle</p>
 								</details>
@@ -322,7 +322,7 @@
 							<article class="project-card" id="sentiment">
 								<h3>Sentiment Text Analysis</h3>
 								<p class="project-meta">Course project · Fall 2024 · Developer (Team of 3)</p>
-								<p class="project-summary">A text classifier that predicts which of 28 emotions a piece of text expresses.</p>
+								<p class="project-summary">A classifier that reads a piece of text and predicts which of 28 emotions it expresses.</p>
 								<ul class="tags" aria-label="Key technologies">
 									<li>Python</li>
 									<li>Scikit-learn</li>
@@ -334,9 +334,9 @@
 										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 									</summary>
 									<ul>
-										<li>Processed 15,000+ text samples to build a dataset.</li>
-										<li>Reached 74% prediction accuracy using stacked classifiers.</li>
-										<li>Engineered a feature extraction pipeline with lemmatization and stopword removal.</li>
+										<li>Built a dataset from 15,000+ text samples.</li>
+										<li>Cleaned the text with lemmatization and stopword removal before pulling out features.</li>
+										<li>Got to 74% accuracy by stacking several classifiers together.</li>
 									</ul>
 									<p class="project-stack"><strong>Full stack:</strong> Python, Scikit-learn, NumPy, Pandas</p>
 								</details>
@@ -374,7 +374,7 @@
 							<article class="project-card" id="latte-link">
 								<h3>Latte Link</h3>
 								<p class="project-meta">Cornell AppDev Hack Challenge · Fall 2023 · Backend developer (Team of 4)</p>
-								<p class="project-summary">A mobile app that lets Cornell students schedule coffee chats with Cornell clubs, with calendar events, messaging, and email notifications.</p>
+								<p class="project-summary">A mobile app for scheduling coffee chats between Cornell students and Cornell clubs, with calendar events, messaging, and email notifications.</p>
 								<figure class="diagram">
 									<svg viewBox="0 0 560 120" role="img" aria-labelledby="latte-link-diagram-title">
 										<title id="latte-link-diagram-title">Latte Link architecture: the mobile app sends requests to a Flask API, which reads from and writes to a SQLite database.</title>
@@ -407,9 +407,9 @@
 										<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 									</summary>
 									<ul>
-										<li>Architected a backend with SQLite and REST APIs.</li>
-										<li>Integrated the SendGrid API for automated notifications.</li>
-										<li>Containerized and deployed the production backend with Docker and Google Cloud Platform.</li>
+										<li>Designed and built the backend: a REST API on top of a SQLite database.</li>
+										<li>Hooked up the SendGrid API to send automatic email notifications.</li>
+										<li>Packaged the backend with Docker and deployed it on Google Cloud Platform.</li>
 									</ul>
 									<p class="project-stack"><strong>Full stack:</strong> Python, Flask, SQLite, SendGrid API, Docker, Google Cloud Platform</p>
 								</details>

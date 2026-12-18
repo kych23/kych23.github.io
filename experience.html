@@ -120,11 +120,28 @@
 												</div>
 												<details class="timeline-reflection">
 													<summary>
-														Personal reflection
+														Personal reflection · Video (3:11)
 														<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 													</summary>
-													<p>During one of my design reviews, an engineer pushed back on where I triggered my feature in the pipeline. I had proposed later in the pipeline, and he thought it should be earlier. Instead of just picking one, we talked it through with more engineers, and they agreed my spot made sense for now but asked me to build it so the trigger could be moved later. That changed how I think about design. </p>
-													<p>One of the most technically challenging parts was the machine learning. Some results looked nothing like I expected, so I dug into the image embeddings to see which parts of a photo the models picked up on, and how the clusters of people were forming. Combining several clustering and similarity methods is what moved the results. The goal was zero false positives, never mistaking a shopper for an employee, while still catching enough employees to be useful.</p>
+													<video class="reflection-video" controls playsinline preload="none" poster="assets/reflections/aws.jpg" aria-label="AWS internship reflection">
+														<source src="assets/reflections/aws.mp4" type="video/mp4" />
+														<track kind="captions" src="assets/reflections/aws.vtt" srclang="en" label="English" default />
+														<a href="assets/reflections/aws.mp4">Download the AWS reflection</a>
+													</video>
+													<details class="transcript">
+														<summary>Read transcript</summary>
+														<div class="transcript-body">
+															<p>In the summer of 2026, I interned at Amazon Web Services on the Just Walk Out team, and here are my post-internship reflections and experiences. For some context, Just Walk Out lets shoppers grab items and leave without a checkout line. My internship project was a feature that recognizes when a shopping session belonged to a store employee instead of a customer.</p>
+															<p>Employees walk through the same aisles and same checkout lanes as shoppers. And so when our system couldn't tell them apart, their sessions added a lot of noise for our manual reviews teams downstream to make sure that customers were being billed correctly and we weren't missing anyone. I owned this feature end to end, from generating a lot of design docs to actually testing it in practice.</p>
+															<p>So the hardest technical challenge of this entire internship was the machine learning part of it. Because machine learning as a whole is pretty ambiguous and sometimes a little bit tough to interpret, some of the results I got looked nothing like what I expected. And so I spent a lot of time digging deeper into the image embeddings to see what parts of the photos models were picking up on and how different clusters were forming.</p>
+															<p>And through different attempts and tries, I was finally able to pin down a method that combined a lot of different strategies I learned in class and just from online. And in the end, I was able to catch 91% of employees that weren't previously caught before.</p>
+															<p>One pretty big moment and learning experience from the internship was during a design doc review.</p>
+															<p>So when I had my initial design doc review, deciding where in the pipeline my feature should be, I proposed a spot for my feature to enter in pretty late because it was simple and it leveraged calculated data from upstream parts of the pipeline.</p>
+															<p>However, in the review, another engineer joined in and proposed an even earlier time to trigger my feature because he said my feature's output would be pretty useful for the later steps. And so instead of just picking one right off the spot, I definitely—I talked with the other engineer and brought in some other engineers from my team to kind of talk it through and figure out the— weigh the pros and cons of the two different approaches.</p>
+															<p>And so in the end, we finally agreed that my proposal was a good starting point and something that made sense for currently. But maybe down the line, we would move it to a different part of the pipeline.</p>
+															<p>And so this really changed how I think about design. You know, this is my first time working in a large system, and it showed me how critical team communication and understanding how the whole system works is super important. I really value communication with my coworkers, the ability to weigh trade-offs in design decisions, and building modular features to simplify changes in the future that might come.</p>
+														</div>
+													</details>
 												</details>
 											</div>
 										</div>
@@ -196,10 +213,25 @@
 												</dl>
 												<details class="timeline-reflection">
 													<summary>
-														Personal reflection
+														Personal reflection · Video (1:42)
 														<svg class="timeline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
 													</summary>
-													<p>On my first project, my manager told me we were falling behind because I was trying to make everything perfect instead of usable. I took that feedback, cut back scope, and shipped a working version in a few weeks so the founders could demo it to customers. I learned that building a simple foundation matters more than polishing the perfect product on the first try.</p>
+													<video class="reflection-video" controls playsinline preload="none" poster="assets/reflections/nonlinear.jpg" aria-label="Nonlinear internship reflection">
+														<source src="assets/reflections/nonlinear.mp4" type="video/mp4" />
+														<track kind="captions" src="assets/reflections/nonlinear.vtt" srclang="en" label="English" default />
+														<a href="assets/reflections/nonlinear.mp4">Download the Nonlinear reflection</a>
+													</video>
+													<details class="transcript">
+														<summary>Read transcript</summary>
+														<div class="transcript-body">
+															<p>In the summer of 2025, I interned at Nonlinear, a startup that builds AI tools for architecture, engineering, and construction firms. For some context, I was working on an AI workflow builder, which allowed users without technical skills to be able to use AI in their own work in terms of the construction industry.</p>
+															<p>Now, in this industry, there's a lot of manual and repetitive processes. And so AI had a lot of power in speeding up the efficiency of the work.</p>
+															<p>Given that this was my first internship, I knew I had a lot of room to grow. One of the biggest issues I ran into in the beginning was trying to optimize everything on the first try. I was falling very behind, as told by my manager, because I was trying to build for features that weren't needed yet and trying to write perfect code.</p>
+															<p>After receiving this feedback from my manager that we were falling a little bit behind, I cut down a lot of the scope of what mattered and really focused on the foundations that need to be laid first before trying to optimize for smaller things that were less important.</p>
+															<p>And so because of this, I was able to ship a working product in just a matter of days, and the founders were able to demo it to real customers and receive a lot of feedback for it.</p>
+															<p>This feedback was especially important because it really gave me a direction of where to take this tool next. Without this feedback, I might have built features that customers might not have even wanted. And so this was extremely crucial, and I learned a lot about kind of starting slow and always iterating off feedback rather than trying to build the perfect product on day one.</p>
+														</div>
+													</details>
 												</details>
 											</div>
 										</div>

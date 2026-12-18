@@ -26,6 +26,17 @@
 		return;
 	}
 
+	// Stop audio when its reflection is closed.
+	var reflections = timeline.querySelectorAll(".timeline-reflection");
+	for (var r = 0; r < reflections.length; r++) {
+		reflections[r].addEventListener("toggle", function () {
+			var video = this.querySelector("video");
+			if (!this.open && video) {
+				video.pause();
+			}
+		});
+	}
+
 	var indexNav = timeline.querySelector(".timeline-index");
 	var indexList = timeline.querySelector(".timeline-index-list");
 	var indexLinks = timeline.querySelectorAll(".timeline-index-link");
